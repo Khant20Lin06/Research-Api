@@ -3,8 +3,8 @@ from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from django.db.models import Q
 from rest_framework import permissions
-from ..models import Service
-from ..serializers import ServiceSerializer
+from ..models import Branch
+from ..serializers import BranchSerializer
 from rest_framework.pagination import PageNumberPagination
 
 
@@ -30,16 +30,16 @@ class Pagination(PageNumberPagination):
 
 
 # ======================================================
-# 🔥 Service List + Search + Pagination
+# 🔥 Branch List + Search + Pagination
 # ======================================================
-class ServiceListCreateAPIView(generics.ListCreateAPIView):
-    queryset = Service.objects.all().order_by("name")
-    serializer_class = ServiceSerializer
+class BranchListCreateAPIView(generics.ListCreateAPIView):
+    queryset = Branch.objects.all().order_by("name")
+    serializer_class = BranchSerializer
     permission_classes = [AllowAny]
     pagination_class = Pagination
 
     def get_queryset(self):
-        queryset = Service.objects.all().order_by("name")
+        queryset = Branch.objects.all().order_by("name")
         search = self.request.GET.get("search", "").strip()
 
         if search:
@@ -48,16 +48,16 @@ class ServiceListCreateAPIView(generics.ListCreateAPIView):
         return queryset
 
     def create(self, request, *args, **kwargs):
-        serializer = ServiceSerializer(data=request.data)
+        serializer = BranchSerializer(data=request.data)
         if serializer.is_valid():
             serializer.save()
             return Response({
-                "message": "Service created successfully",
+                "message": "Branch created successfully",
                 "data": serializer.data
             }, status=status.HTTP_201_CREATED)
 
         return Response({
-            "message": "Failed to create Service",
+            "message": "Failed to create Branch",
             "errors": serializer.errors
         }, status=status.HTTP_400_BAD_REQUEST)
 
@@ -65,9 +65,9 @@ class ServiceListCreateAPIView(generics.ListCreateAPIView):
 # ======================================================
 # 🔥 Retrieve / Update / Delete
 # ======================================================
-class ServiceDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Service.objects.all()
-    serializer_class = ServiceSerializer
+class BranchDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Branch.objects.all()
+    serializer_class = BranchSerializer
     lookup_field = "pk"
 
     def get_permissions(self):
@@ -81,7 +81,7 @@ class ServiceDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
         serializer = self.get_serializer(instance)
 
         return Response({
-            "message": "Service retrieved successfully",
+            "message": "Branch retrieved successfully",
             "data": serializer.data
         }, status=status.HTTP_200_OK)
 
@@ -90,17 +90,17 @@ class ServiceDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
         partial = kwargs.pop("partial", request.method == "PATCH")
         instance = self.get_object()
 
-        serializer = ServiceSerializer(instance, data=request.data, partial=partial)
+        serializer = BranchSerializer(instance, data=request.data, partial=partial)
 
         if serializer.is_valid():
             serializer.save()
             return Response({
-                "message": "Service updated successfully",
+                "message": "Branch updated successfully",
                 "data": serializer.data
             }, status=status.HTTP_200_OK)
 
         return Response({
-            "message": "Failed to update Service",
+            "message": "Failed to update Branch",
             "errors": serializer.errors
         }, status=status.HTTP_400_BAD_REQUEST)
 
@@ -110,19 +110,19 @@ class ServiceDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
         instance.delete()
 
         return Response({
-            "message": "Service deleted successfully"
+            "message": "Branch deleted successfully"
         }, status=status.HTTP_204_NO_CONTENT)
 
 
 
 # ======================================================
-# 🔥 Service By Category
+# 🔥 Branch By Category
 # ======================================================
-class ServiceByCategoryView(generics.ListAPIView):
-    serializer_class = ServiceSerializer
+class BranchByCategoryView(generics.ListAPIView):
+    serializer_class = BranchSerializer
     permission_classes = [permissions.AllowAny]
 
     def get_queryset(self):
-        return Service.objects.filter(
+        return Branch.objects.filter(
             country_id=self.kwargs["id"]
         ).order_by("-created_at")

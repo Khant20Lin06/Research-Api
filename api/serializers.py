@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
 from .models import (
-    Service, Category,
+    Branch, Category,
 )
 from fcm_django.models import FCMDevice
 
@@ -12,12 +12,12 @@ class CategorySerializer(serializers.ModelSerializer):
         fields = ["id", "name"]
 
 
-class ServiceSerializer(serializers.ModelSerializer):
+class BranchSerializer(serializers.ModelSerializer):
     category = CategorySerializer(read_only=True)
 
     class Meta:
-        model = Service
-        fields = ["id", "name", "description", "rate", "review", "category"]
+        model = Branch
+        fields = ["id", "name", "description", "rate", "review", "category", "image", "distance", "service"]
 
 
 class DeviceSerializer(serializers.ModelSerializer):

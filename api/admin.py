@@ -4,7 +4,7 @@ from django.utils import timezone
 
 from .models import (
     Category,
-    Service,
+    Branch,
     FCMDevice,
 )
 
@@ -19,11 +19,11 @@ class CountryAdmin(admin.ModelAdmin):
 
 
 # ==============================
-# Service
+# Branch
 # ==============================
-@admin.register(Service)
-class ServiceAdmin(admin.ModelAdmin):
-    list_display = ("id", "name", "rate", "description", "category", "review")
+@admin.register(Branch)
+class BranchAdmin(admin.ModelAdmin):
+    list_display = ("id", "name", "rate", "description", "category", "review", "image", "service", "distance")
     search_fields = ("name",)
     list_filter = ("category",)
 
@@ -34,4 +34,3 @@ class ServiceAdmin(admin.ModelAdmin):
 @admin.register(FCMDevice)
 class FCMDeviceAdmin(admin.ModelAdmin):
     list_display = ("user", "token", "device_type", "created_at")
-    search_fields = ("user",)
